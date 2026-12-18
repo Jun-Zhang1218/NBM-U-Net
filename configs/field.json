@@ -1,0 +1,42 @@
+{
+  "F3": {
+    "file": "F3.npy",
+    "shape": [
+      512,
+      384,
+      128
+    ],
+    "transpose": [
+      2,
+      1,
+      0
+    ]
+  },
+  "Kerry-3D": {
+    "file": "Kerry_full.npy",
+    "shape": [
+      176,
+      512,
+      768
+    ],
+    "transpose": [
+      2,
+      1,
+      0
+    ]
+  },
+  "Opunake-3D": {
+    "file": "opunake3D.hdf5",
+    "dataset": "seismic",
+    "shape": [
+      765,
+      2233,
+      664
+    ],
+    "transpose": [
+      2,
+      1,
+      0
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "gt_pca": {
+    "radius_input_voxels": 8.0,
+    "minimum_gt_voxels": 30,
+    "minimum_tangent_eigenvalue": 1e-10,
+    "minimum_lambda1_over_lambda2": 0.2,
+    "maximum_lambda0_over_lambda1": 0.15,
+    "maximum_anchor_plane_distance_input_voxels": 2.0
+  }
+}

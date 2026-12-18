@@ -1,0 +1,199 @@
+experiment:
+  name: NBM-U-Net_Seed42
+training:
+  seed: 42
+  epochs: 100
+  batch_size: 1
+  optimizer: Adam
+  learning_rate: 0.0001
+  weight_decay: 1.0e-05
+  num_workers: 2
+  cpu_threads: 2
+  device: cuda
+  deterministic: true
+  precision: float32
+  checkpoint_metric: dice
+  log_every_steps: 20
+  early_stopping:
+    enabled: true
+    patience: 15
+    min_delta: 0.0
+scheduler:
+  name: cosine
+  eta_min: 1.0e-06
+  T_max: 100
+  step_unit: epoch
+model:
+  name: unet3d
+  in_channels: 1
+  out_channels: 1
+  f_maps:
+  - 32
+  - 64
+  - 128
+  - 256
+  num_groups: 8
+  layer_order: gcr
+  dropout_type: Dropout3d
+  dropout_p: 0.2
+  dropout_location: bottleneck
+data:
+  name: faultseg
+  root: data/FaultSeg
+  dtype: <f4
+  disk_shape:
+  - 128
+  - 128
+  - 128
+  transpose:
+  - 2
+  - 1
+  - 0
+  axis_order:
+  - depth_or_time_n1
+  - horizontal_n2
+  - horizontal_n3
+  patch_size:
+  - 128
+  - 128
+  - 128
+normalization:
+  name: zscore
+  eps: 1.0e-06
+augmentation:
+  enabled: true
+  random_crop:
+    enabled: true
+    fault_aware: true
+    positive_probability: 0.5
+  amplitude_scale:
+    enabled: true
+    probability: 0.5
+    min_scale: 0.8
+    max_scale: 1.2
+  gaussian_noise:
+    enabled: true
+    probability: 0.5
+    sigma_min: 0.01
+    sigma_max: 0.05
+loss:
+  bce_weight: 1.0
+  focal_weight: 0.0
+  dice_weight: 1.0
+  conn_weight: 0.0
+  angle_weight: 0.0
+  tv_weight: 0.0
+  branch_weight: 0.0
+  lambda_struct: 0.1
+  focal_alpha: 0.25
+  focal_gamma: 2.0
+  conn_kernel_size: 5
+  conn_threshold: 0.3
+  eps: 1.0e-06
+evaluation:
+  threshold: 0.5
+  threshold_policy: fixed_0.5_no_search
+  aggregation: macro_volume
+  spacing:
+  - 1.0
+  - 1.0
+  - 1.0
+  spacing_unit: voxel
+  hd95_method: pooled_bidirectional_surface_distances_6connectivity
+  empty_hd95: volume_diagonal
+  pr_auc_method: exact_trapezoid
+  empty_target_pr_auc: 0.0
+  stride:
+  - 64
+  - 64
+  - 64
+  logit_eps: 1.0e-06
+  postprocessing: none
+  random_augmentation: false
+workflow:
+  phase: cross_validation
+  train_only_access: true
+s1:
+  lambda_geo: 0.1
+  insertion: decoders[0].basic_module.SingleConv2.conv
+  feature_shape:
+  - 32
+  - 32
+  - 32
+  in_channels: 128
+  out_channels: 128
+  kernel_size:
+  - 3
+  - 3
+  - 3
+  offset_groups: 1
+  sampling_step: 1.0
+  normal_head: Conv3d(128,3,1); weights zero; bias=(0,1,0)
+  normal_order: xyz=(W,H,D)
+  tensor_axes: D=z=n1 time index; H=y=n2; W=x=n3
+  kernel_axes: D=dip, H=normal, W=strike; exact original kernel ordering
+  frame: xyz columns [strike,normal,dip]; dip=project(e_z onto plane), reference=e_x
+    if abs(n_z)>0.95; strike=n cross dip
+  sign: largest absolute normal component positive; ties prefer y then x then z; zero
+    vector fallback e_y
+  interpolation: explicit trilinear with zero extension; deterministic index_add backward;
+    no grid_sample
+  direction_sign_seams: predeclared dominant-component/fallback charts; no validation
+    or Thebe selection
+  geometry: same R2 Train160 cache, mask and feature_zyx; one unsigned predicted normal
+    per point; no branch assignment
+  initialized_from: fresh NBM-U-Net with identity skip gate; no checkpoint loading
+  no_free_offsets: true
+  no_modulation: true
+  no_GT_inference: true
+  automatic_followup: false
+  sampling_mode: fixed
+  gradient_difference: normal head receives geometry gradients only; segmentation
+    has no path to direction head; geometry still reaches shared backbone
+b1b2:
+  insertion: after decoders[0] complete output
+  feature_shape:
+  - 1
+  - 128
+  - 32
+  - 32
+  - 32
+  match_channels: 16
+  temperature: 0.2
+  deltas:
+  - -2
+  - -1
+  - 0
+  - 1
+  - 2
+  horizontal_min: 0.2
+  direction_tie_order:
+  - - 1
+    - 0
+  - - 0
+    - 1
+  - - 1
+    - 1
+  - - 1
+    - -1
+  direction_detached: true
+  zero_q_gradient: 0.0
+  common_mask: all C/L/R samples in bounds AND horizontal magnitude >=0.2
+  residual_projection_input:
+  - C0
+  - Cstar
+  - Cstar-C0
+e2:
+  insertion: decoder[1].joining, after unchanged deep upsampling, before concatenation
+  skip_channels: 64
+  deep_channels: 128
+  evidence_channels: 3
+  hidden_channels: 32
+  output_channels: 1
+  network: Conv1x1(195,32,bias)-ReLU-Conv1x1(32,1,bias)
+  multiplier: 2*sigmoid(-where(logit>=0,logit,-logit)); magnitude subgradient +1 at0
+  residual: skip+(multiplier-1)*skip
+  initialization: last weight and bias zero; fork_rng preserves the backbone RNG stream
+  upsampling: same deterministic nearest index_select as the decoder, 32^3 to 64^3
+  evidence: detached existing masked [C0,Cstar,Cstar-C0]
+  evidence_recomputed: false

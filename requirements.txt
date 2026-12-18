@@ -1,0 +1,6 @@
+# Python 3.11.16. Install the PyTorch CUDA 13.0 wheel as shown in README.
+torch==2.11.0
+numpy==2.4.6
+scipy==1.17.1
+PyYAML==6.0.3
+h5py==3.16.0

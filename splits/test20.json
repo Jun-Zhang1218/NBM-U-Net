@@ -1,0 +1,148 @@
+{
+  "splits": {
+    "test": [
+      {
+        "id": "0",
+        "seismic": "validation/seis/0.dat",
+        "label": "validation/fault/0.dat",
+        "seismic_sha256": "5cabbf8953a831b3db260d8a78a04f510cc570e5c5af4f27426d3edd83a24942",
+        "label_sha256": "b0a190f83dca77a14261902b7170a7d105667c2871bf0f631c7c9c9637a7f290"
+      },
+      {
+        "id": "1",
+        "seismic": "validation/seis/1.dat",
+        "label": "validation/fault/1.dat",
+        "seismic_sha256": "5c3bb414d7b694ecd313cbbedbc9e3f213fcb9d995bfeb0bd6bf53c2afa781a3",
+        "label_sha256": "6b60ceb4ad45eb023987eabbcbd5f78084f732a33500a2189b188f9987555d36"
+      },
+      {
+        "id": "2",
+        "seismic": "validation/seis/2.dat",
+        "label": "validation/fault/2.dat",
+        "seismic_sha256": "4b368e347a53b0c36255b1e0279c12c6b0d4d257c180436740eb06d70bb97b6b",
+        "label_sha256": "bb66792859ad6a47e07b375cf362a43c3a1e99a2dc881e39ec17cb5f879b36f7"
+      },
+      {
+        "id": "3",
+        "seismic": "validation/seis/3.dat",
+        "label": "validation/fault/3.dat",
+        "seismic_sha256": "31672674502dd0252f6fea69e32970c75e85b36c93f13fc5fc76f595408ec04e",
+        "label_sha256": "7284b2db36121065bb7258273b7dc13c0357e00e59b32a1cf211507739238fe9"
+      },
+      {
+        "id": "4",
+        "seismic": "validation/seis/4.dat",
+        "label": "validation/fault/4.dat",
+        "seismic_sha256": "8aa6f8a69493e661b9da01d424eb14043204dbb9fa8243422acc05cbe021f431",
+        "label_sha256": "5bd6a69cc0505266d0d1bad97d637d24bb2244c7c8051f4d0325feb4279823a2"
+      },
+      {
+        "id": "5",
+        "seismic": "validation/seis/5.dat",
+        "label": "validation/fault/5.dat",
+        "seismic_sha256": "aabdf8c8b89edebee1fd84a95b6c6ef034936e2885bfe91eb35fa12963434d20",
+        "label_sha256": "206d82eb2b992062977594da2c8e779babbadbe2bd3eb21e3a4b420b43b27920"
+      },
+      {
+        "id": "6",
+        "seismic": "validation/seis/6.dat",
+        "label": "validation/fault/6.dat",
+        "seismic_sha256": "25a520148a2c3a8bb349f89dff25548e11fb634b1c99cbbd30705e44d947ea7a",
+        "label_sha256": "a894935bb88e5beed7c733331069e4d8125d3ef58b4c65b237c7462f43195669"
+      },
+      {
+        "id": "7",
+        "seismic": "validation/seis/7.dat",
+        "label": "validation/fault/7.dat",
+        "seismic_sha256": "44552092c9cd726ca6ac8a951328369c0bde7c8be48106114709ca62ab6ba324",
+        "label_sha256": "59b0bdcdbca13fdd932c4d6a898415261f422cb46b360b4e74cd8494da41fe28"
+      },
+      {
+        "id": "8",
+        "seismic": "validation/seis/8.dat",
+        "label": "validation/fault/8.dat",
+        "seismic_sha256": "67adff3a5f38519e3f50907051d5376cc4d2bf7cde04b95526d74581a8d6bc36",
+        "label_sha256": "56966f988807f8bd7405296f782fe9ee66b6b0c2ba544ee744901ee0fa55bca0"
+      },
+      {
+        "id": "9",
+        "seismic": "validation/seis/9.dat",
+        "label": "validation/fault/9.dat",
+        "seismic_sha256": "74b15391e64543a726a594e5797cc992f054de2c075c2181fb38efc241b1f229",
+        "label_sha256": "30d4d9bb6180ace4bfa5de1204e4bdf38b77b9581eb27aba6ccc3f5826813b92"
+      },
+      {
+        "id": "10",
+        "seismic": "validation/seis/10.dat",
+        "label": "validation/fault/10.dat",
+        "seismic_sha256": "3e43f91c77fdd073a708d65552d0c5ab703817d785e29abc92ed79cde798f93a",
+        "label_sha256": "96d4a78a4351c02ae738d3aa2217805123a5409da49db37eb0411f838cc09032"
+      },
+      {
+        "id": "11",
+        "seismic": "validation/seis/11.dat",
+        "label": "validation/fault/11.dat",
+        "seismic_sha256": "09f8116c9c865d9dac6aa1a7750795b98dda6b944a70189b9a858a7b65a731e3",
+        "label_sha256": "b26fb24c2d6172e3bf51e319a8f4edaf3b59972cd07bb657da3bf9697be9d743"
+      },
+      {
+        "id": "12",
+        "seismic": "validation/seis/12.dat",
+        "label": "validation/fault/12.dat",
+        "seismic_sha256": "f32806fb53ab86c01cfb5de899b12a4b40bb47446d1992c5b2a86a12635a69e4",
+        "label_sha256": "bdb50dedffdedb9fa02780a774f2a4c75dfd735635411a2dc852d72d81ffc48b"
+      },
+      {
+        "id": "13",
+        "seismic": "validation/seis/13.dat",
+        "label": "validation/fault/13.dat",
+        "seismic_sha256": "fea709710be4d897cd16600110a87293162e811e5cfe96a7a1d2342da3fde58e",
+        "label_sha256": "10bebac68b28c82f68a63e8df6b2665510aa5a77385427b824dbfe81741e9d04"
+      },
+      {
+        "id": "14",
+        "seismic": "validation/seis/14.dat",
+        "label": "validation/fault/14.dat",
+        "seismic_sha256": "0bb34bbae599d8d5b03680223bbfc677da0b4ef58e713aa3baaa03b8118ec6fd",
+        "label_sha256": "06137f8d6472f604c232d66a1327fa9a327a7596a9204b4f08691a32deaa3b7e"
+      },
+      {
+        "id": "15",
+        "seismic": "validation/seis/15.dat",
+        "label": "validation/fault/15.dat",
+        "seismic_sha256": "6f13666f68762d660e3168d4f387be8eecd90a9d46e53c1856577957745ea444",
+        "label_sha256": "1114f144ad11b6f2b2ac1a7adc41f02cd72bffb310627afb0d5f487a53dcbddf"
+      },
+      {
+        "id": "16",
+        "seismic": "validation/seis/16.dat",
+        "label": "validation/fault/16.dat",
+        "seismic_sha256": "4580c44f207c2345ef3558057ef0227ed6fb99b435d50abcb2d8b6c4228b79f1",
+        "label_sha256": "ba312309c52fcafc333897a9a1fa5e05e61b6d05643b4f65ebedf7bfe12844f6"
+      },
+      {
+        "id": "17",
+        "seismic": "validation/seis/17.dat",
+        "label": "validation/fault/17.dat",
+        "seismic_sha256": "ed137c1c28104cd9a2f936f778dbed88efc95c8d9f0531d2f149ba5651bef0de",
+        "label_sha256": "8af844230a5b3e5b3deddd44b99a72e7f5925b22a37ae2fbb811d325c5cf3c88"
+      },
+      {
+        "id": "18",
+        "seismic": "validation/seis/18.dat",
+        "label": "validation/fault/18.dat",
+        "seismic_sha256": "190bfbc35e2eb8109d289ee55459b97b66d1b94b33b7c157e5e9b30661569966",
+        "label_sha256": "fbaec99f9c586de4fdfaedbe3f1792ba72dd6bc482554f4202e596951fdd8658"
+      },
+      {
+        "id": "19",
+        "seismic": "validation/seis/19.dat",
+        "label": "validation/fault/19.dat",
+        "seismic_sha256": "99205a7907f20a47212c690af625fc23906ad276c83f93c40c1c35f16a617899",
+        "label_sha256": "bcfe5adf68d7d31bfbd0b600fe807de616bf188f43b4472d9e7c8431b414d20f"
+      }
+    ]
+  },
+  "scope": "official FaultSeg validation directory: 20 holdout bodies; distinct from Fold0 Val40 under train",
+  "frozen_before_test_outcomes": true
+}
